@@ -66,3 +66,26 @@ bash deploy/publish.sh rollback PREVIOUS_COMMIT_ID
 ~~~
 
 No Nginx reload is needed for content changes. Purge affected cached assets if needed.
+
+## GitHub Actions on the VPS
+
+For automated publishing use this setup instead of the manual checkout and update steps. Keep the Nginx and DNS steps above. Start with unused account and site paths. Run from a reviewed copy of this repository on the VPS. Place the supplied single-line bridge-authorized_keys.txt in your home directory first. It must start with restrict,command="/usr/local/sbin/bridge-deploy" followed by the Bridge public key. Never use the Odyssey key.
+
+~~~bash
+set -e
+sudo useradd --create-home --shell /bin/bash bridge-deploy
+sudo install -d -m 0755 -o bridge-deploy -g bridge-deploy /var/www/bridge
+sudo install -d -m 0700 -o bridge-deploy -g bridge-deploy /home/bridge-deploy/.ssh
+sudo install -m 0600 -o bridge-deploy -g bridge-deploy "$HOME/bridge-authorized_keys.txt" /home/bridge-deploy/.ssh/authorized_keys
+sudo install -m 0755 deploy/bridge-deploy.sh /usr/local/sbin/bridge-deploy
+sudo install -m 0644 deploy/publish.sh /usr/local/sbin/publish.sh.bridge
+sudo sed -i 's|/publish.sh"|/publish.sh.bridge"|' /usr/local/sbin/bridge-deploy
+sudo -Hu bridge-deploy git init --bare /home/bridge-deploy/bridge-web.git
+sudo -Hu bridge-deploy git --git-dir=/home/bridge-deploy/bridge-web.git remote add origin https://github.com/HamzaMemon-G/bridge-web.git
+~~~
+
+The account needs no sudo or PM2 access. Keep the installed scripts root-owned. The forced command accepts only the current public main commit. The server fetches it directly and publishes the allowlisted files. Review and reinstall the scripts manually when changing deployment logic.
+
+In repository Settings → Secrets and variables → Actions set VPS_USER to bridge-deploy and VPS_DEPLOY_KEY to the matching private key (already provisioned for this site). Set VPS_HOST to the SSH origin, VPS_SSH_PORT to its actual port and VPS_KNOWN_HOSTS to the verified OpenSSH host entry. For a custom port use [host]:port in that entry. Obtain the public host key from the server console with sudo cat /etc/ssh/ssh_host_ed25519_key.pub.
+
+After the static deployment test passes, select Actions → Deploy Bridge to production → Run workflow → main, check the production confirmation and run. Verify the local virtual host and public HTTPS as above. For rollback run sudo -Hu bridge-deploy bash /usr/local/sbin/publish.sh.bridge rollback PREVIOUS_COMMIT_ID. A later confirmed deployment publishes main again.
