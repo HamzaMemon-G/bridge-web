@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bridge — Open-source audio mixer for macOS</title>
+    <meta
+      name="description"
+      content="Mix apps, microphones and VBAN streams on macOS. Route up to eight inputs to separate headphone, recording and streaming mixes with Bridge."
+    />
+    <link rel="canonical" href="https://bridge.hamzamemon.me/" />
+    <meta property="og:title" content="Bridge — Audio mixing for macOS" />
+    <meta
+      property="og:description"
+      content="An open-source mixer for apps, hardware and network audio."
+    />
+    <meta property="og:url" content="https://bridge.hamzamemon.me/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://bridge.hamzamemon.me/Banana.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="Splice.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Bridge",
+        "operatingSystem": "macOS 14+",
+        "applicationCategory": "MultimediaApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://bridge.hamzamemon.me/"
+      }
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><img src="Splice.svg" alt="" />Bridge</a>
+      <nav>
+        <a href="#mixer">Mixer</a><a href="#features">Features</a
+        ><a
+          href="https://github.com/HamzaMemon-G/Bridge/blob/main/Docs/GUIDE.md"
+          >Guide ↗</a
+        >
+      </nav>
+      <a class="git" href="https://github.com/HamzaMemon-G/Bridge"
+        ><svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.2-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 .3"
+          /></svg
+        >GitHub ↗</a
+      >
+    </header>
+    <main>
+      <section class="hero">
+        <a
+          class="version"
+          href="https://github.com/HamzaMemon-G/Bridge/releases/tag/v1.0.0-preview"
+          ><i></i> v1.0.0 developer preview ↗</a
+        >
+        <h1>Audio mixing for macOS<span>.</span></h1>
+        <p>Mix apps, hardware and VBAN streams in one open-source console.</p>
+        <div class="actions">
+          <a class="primary" href="#download"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" /></svg
+            >Download for Mac</a
+          ><a class="secondary" href="#mixer">Explore mixer ↓</a>
+        </div>
+      </section>
+      <section id="mixer" aria-label="Mixer layouts">
+        <div class="stage">
+          <a id="full" href="Banana.png" title="Open full-size screenshot"
+            ><img
+              id="screen"
+              src="Banana.png"
+              fetchpriority="high"
+              alt="Bridge in Banana mode with five input strips and five output buses"
+          /></a>
+        </div>
+        <div class="controls">
+          <div role="group" aria-label="Choose a mixer layout">
+            <button aria-pressed="false">Standard</button
+            ><button aria-pressed="true">Banana</button
+            ><button aria-pressed="false">Potato</button>
+          </div>
+          <output>5 inputs / 5 buses</output>
+        </div>
+      </section>
+      <section id="features">
+        <small>Signal flow</small>
+        <h2>One mic. Two mixes<span>.</span></h2>
+        <p>
+          Hear the backing track in your headphones while you record just your
+          voice. Each input can feed multiple outputs.
+        </p>
+        <div class="grid">
+          <article>
+            <b>01 / Route</b>
+            <h3>Choose your sources</h3>
+            Bring in audio from your interface, Mac apps or another computer
+            over VBAN.
+          </article>
+          <article>
+            <b>02 / Process</b>
+            <h3>Shape each channel</h3>
+            Cut low rumble with EQ, tame peaks with compression and add Audio
+            Unit effects.
+          </article>
+          <article>
+            <b>03 / Record</b>
+            <h3>Keep tracks separate</h3>
+            Capture individual tracks for editing. Save the setup as a scene and
+            recall it with a shortcut or MIDI.
+          </article>
+        </div>
+      </section>
+      <section id="download">
+        <img src="Splice.svg" width="64" height="64" alt="" />
+        <h2>Get Bridge for Mac<span>.</span></h2>
+        <strong>Apple silicon · macOS 14+ · Free and open source</strong>
+        <p>
+          This unsigned developer preview has been tested on macOS 26. macOS may
+          block the installer. Read the
+          <a href="https://github.com/HamzaMemon-G/Bridge/blob/main/PREVIEW.md"
+            >installation guide</a
+          >
+          before opening it.
+        </p>
+        <div class="actions">
+          <a
+            class="primary"
+            href="https://github.com/HamzaMemon-G/Bridge/releases/download/v1.0.0-preview/Bridge-Setup.zip"
+            >Download setup ↓</a
+          ><a
+            class="secondary"
+            href="https://github.com/HamzaMemon-G/Bridge/releases/download/v1.0.0-preview/Bridge-Mac.zip"
+            >App only ↓</a
+          >
+        </div>
+        <p>
+          Setup includes six optional virtual devices for app routing.
+          Installing them requires administrator approval and a restart. Choose
+          the app alone to explore without drivers.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="https://hamzamemon.me">Hamza Memon ↗</a
+      ><a href="https://github.com/HamzaMemon-G/Bridge/blob/main/Docs/GUIDE.md"
+        >Mixer guide</a
+      ><a href="https://github.com/HamzaMemon-G/Bridge/releases">Releases</a
+      ><a href="https://github.com/HamzaMemon-G/Bridge/blob/main/LICENSE"
+        >GPL-3.0</a
+      >
+    </footer>
+    <script>
+      const screenImage = document.querySelector("#screen");
+      for (const button of document.querySelectorAll("button")) {
+        button.onclick = () => {
+          const name = button.textContent;
+          const counts = {
+            Standard: "3 inputs / 2 buses",
+            Banana: "5 inputs / 5 buses",
+            Potato: "8 inputs / 8 buses",
+          }[name];
+          for (const item of document.querySelectorAll("button"))
+            item.setAttribute("aria-pressed", item === button);
+          screenImage.src = document.querySelector("#full").href =
+            name + ".png";
+          screenImage.alt = "Bridge in " + name + " mode, " + counts;
+          document.querySelector("output").textContent = counts;
+        };
+      }
+    </script>
+  </body>
+</html>
