@@ -49,10 +49,21 @@ awk '{print "VPS host key:",$1,$2}' /etc/ssh/ssh_host_ed25519_key.pub
 as_bridge git --git-dir="$home/bridge-web.git" ls-remote origin refs/heads/main | cut -f1 | as_bridge "$bin"
 install -m 0644 "$tmp/bridge.conf" "$conf"
 ln -s "$conf" "$link"
-if ! nginx -t || ! systemctl reload nginx || ! curl --retry 3 --retry-all-errors -fsS -H "Host: $domain" http://127.0.0.1/ | cmp - "$site/current/index.html"; then
+verify_bridge() {
+  for attempt in {1..10}; do
+    if curl --max-time 3 -fsS -H "Host: $domain" http://127.0.0.1/ -o "$tmp/response" &&
+       cmp -s "$tmp/response" "$site/current/index.html"; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+if ! nginx -t || ! systemctl reload nginx || ! verify_bridge; then
   unlink "$link"
   nginx -t && systemctl reload nginx
   echo 'Bridge virtual host disabled after failed check'
   exit 1
 fi
 echo 'Bridge HTTP verified. DNS and TLS still pending.'
+
