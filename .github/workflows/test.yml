@@ -1,0 +1,24 @@
+name: Test static deployment
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish twice, roll back and serve via isolated Nginx
+        run: |
+          set -euo pipefail
+          export BRIDGE_ROOT="$RUNNER_TEMP/bridge"
+          bash deploy/publish.sh
+          rev=$(git rev-parse HEAD)
+          git -c user.name=CI -c user.email=ci@example.invalid commit --allow-empty -m smoke
+          bash deploy/publish.sh
+          test "$(basename "$(readlink "$BRIDGE_ROOT/current")")" = "$(git rev-parse HEAD)"
+          bash deploy/publish.sh rollback "$rev"
+          test "$(basename "$(readlink "$BRIDGE_ROOT/current")")" = "$rev"
+          docker run -d --name bridge-test -p 127.0.0.1:8181:80 -v "$BRIDGE_ROOT/current:/var/www/bridge/current:ro" -v "$PWD/deploy/bridge.conf:/etc/nginx/conf.d/default.conf:ro" nginx:stable-alpine
+          curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8181/ | grep 'Audio mixing'
+          curl -fsS http://127.0.0.1:8181/Banana.png | cmp - Banana.png
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8181/deploy/publish.sh)" = 404
