@@ -22,3 +22,15 @@ jobs:
           curl --retry 5 --retry-all-errors -fsS http://127.0.0.1:8181/ | grep 'Audio mixing'
           curl -fsS http://127.0.0.1:8181/Banana.png | cmp - Banana.png
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8181/deploy/publish.sh)" = 404
+      - name: Verify restricted entry point and reject stale deployments
+        run: |
+          set -euo pipefail
+          export HOME="$RUNNER_TEMP/deploy-user" BRIDGE_ROOT="$RUNNER_TEMP/remote-site"
+          mkdir -p "$HOME"
+          git init --bare "$HOME/bridge-web.git"
+          git --git-dir="$HOME/bridge-web.git" remote add origin "$PWD"
+          rev=$(git rev-parse HEAD)
+          echo "$rev" | bash deploy/bridge-deploy.sh
+          cmp index.html "$BRIDGE_ROOT/current/index.html"
+          if git rev-parse HEAD^ | bash deploy/bridge-deploy.sh; then exit 1; fi
+          test "$(readlink "$BRIDGE_ROOT/current")" = "$BRIDGE_ROOT/releases/$rev"
