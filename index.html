@@ -18,7 +18,7 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://bridge.hamzamemon.me/Banana.png"
+      content="https://bridge.hamzamemon.me/Banana.png?dp2"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="Splice.svg" />
@@ -69,8 +69,8 @@
       <section class="hero">
         <a
           class="version"
-          href="https://github.com/HamzaMemon-G/Bridge/releases/tag/v1.0.0-preview"
-          ><i></i> v1.0.0 developer preview ↗</a
+          href="https://github.com/HamzaMemon-G/Bridge/releases/tag/v1.0.0-preview.2"
+          ><i></i> v1.0.0 developer preview 2 ↗</a
         >
         <h1>Audio mixing for macOS<span>.</span></h1>
         <p>Mix apps, hardware and VBAN streams in one open-source console.</p>
@@ -91,19 +91,19 @@
       </section>
       <section id="mixer" aria-label="Mixer layouts">
         <div class="stage">
-          <a id="full" href="Banana.png" title="Open full-size screenshot"
+          <a id="full" href="Banana.png?dp2" title="Open full-size screenshot"
             ><img
               id="screen"
-              src="Banana.png"
+              src="Banana.png?dp2"
               fetchpriority="high"
-              alt="Bridge in Banana mode with five input strips and five output buses"
+              alt="Bridge in Plus mode with five input strips and five output buses"
           /></a>
         </div>
         <div class="controls">
           <div role="group" aria-label="Choose a mixer layout">
-            <button aria-pressed="false">Standard</button
-            ><button aria-pressed="true">Banana</button
-            ><button aria-pressed="false">Potato</button>
+            <button aria-pressed="false" data-image="Standard.png?dp2">Core</button
+            ><button aria-pressed="true" data-image="Banana.png?dp2">Plus</button
+            ><button aria-pressed="false" data-image="Potato.png?dp2">Pro</button>
           </div>
           <output>5 inputs / 5 buses</output>
         </div>
@@ -151,18 +151,18 @@
         <div class="actions">
           <a
             class="primary"
-            href="https://github.com/HamzaMemon-G/Bridge/releases/download/v1.0.0-preview/Bridge-Setup.zip"
+            href="https://github.com/HamzaMemon-G/Bridge/releases/download/v1.0.0-preview.2/Bridge-Setup.zip"
             >Download setup ↓</a
           ><a
             class="secondary"
-            href="https://github.com/HamzaMemon-G/Bridge/releases/download/v1.0.0-preview/Bridge-Mac.zip"
+            href="https://github.com/HamzaMemon-G/Bridge/releases/download/v1.0.0-preview.2/Bridge-Mac.zip"
             >App only ↓</a
           >
         </div>
         <p>
-          Setup includes six optional virtual devices for app routing.
-          Installing them requires administrator approval and a restart. Choose
-          the app alone to explore without drivers.
+          On macOS 14.2 or later, the portable app can capture individual apps without drivers.
+          Setup adds six optional virtual devices for system audio and microphone routing.
+          Installing them requires administrator approval and a restart.
         </p>
       </section>
     </main>
@@ -181,14 +181,14 @@
         button.onclick = () => {
           const name = button.textContent;
           const counts = {
-            Standard: "3 inputs / 2 buses",
-            Banana: "5 inputs / 5 buses",
-            Potato: "8 inputs / 8 buses",
+            Core: "3 inputs / 2 buses",
+            Plus: "5 inputs / 5 buses",
+            Pro: "8 inputs / 8 buses",
           }[name];
           for (const item of document.querySelectorAll("button"))
             item.setAttribute("aria-pressed", item === button);
           screenImage.src = document.querySelector("#full").href =
-            name + ".png";
+            button.dataset.image;
           screenImage.alt = "Bridge in " + name + " mode, " + counts;
           document.querySelector("output").textContent = counts;
         };
